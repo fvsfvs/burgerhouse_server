@@ -1,0 +1,111 @@
+html, body{
+    margin: 0;
+    background: #eee;
+}
+
+.uls {
+    vertical-align: top;
+}
+
+.menu{
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #000;
+    color: #fff;
+    height: 50px;
+    width: 100%;
+}
+
+.menu a{
+    color: inherit;
+    margin: 0 10px 0 10px;
+}
+
+.menu .form {
+    margin: 10px 0px 0px 10px;
+}
+
+.content{
+   margin-top: 70px;
+}
+
+.none {
+    display: none;
+}
+
+.object-user {
+    margin:20px;
+    line-height: 40px;
+    font-size: 20px;
+    width: 600px;
+    height:auto;
+}
+
+.description {
+    line-height: 20px;
+    font-size: 12px;
+    width: 300px;
+    float:right;
+    border: 1px solid rgb(0, 129, 5);
+    background-color: aquamarine;
+    border-radius: 5px;
+    padding: 5px;
+}
+
+.admin-description {
+    line-height: 20px;
+    font-size: 12px;
+    width: 300px;
+    border: 1px solid rgb(0, 129, 5);
+    background-color: aquamarine;
+    border-radius: 5px;
+    padding: 5px;
+    margin-bottom: 10px;
+}
+
+.mainform {
+    width: 200px;
+    height: 300px;
+    position: fixed;
+    top: 90px;
+    right:70px;
+}
+.edit-description {
+    width: 230px;
+    margin: 10px 0 10px 0;
+}
+.edit-title {
+    width: 230px;
+    margin: 10px 0 10px 0;
+}
+.edit-title:focus {
+    outline: solid rgb(0, 129, 5);
+}
+
+.content a {
+    color:darkgreen;
+    font-size: 14px;
+}
+
+.object-user a {
+    color:darkgreen;
+    font-size: 14px;
+}
+
+li {
+    vertical-align: top;
+    text-align: left;
+    list-style-position: outside;
+}
+img  {
+    cursor:pointer;
+}
+.name {
+    cursor: pointer;
+}
+
+.parent-select {
+    width: 235px;
+    margin: 10px 0 15px 0; 
+}
