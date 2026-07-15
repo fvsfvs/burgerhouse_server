@@ -19,7 +19,6 @@ class BranchController
         $result['data'] = $this->model->getBranches();
         http_response_code(200);
 
-        //file_put_contents('log.log', json_encode($result), FILE_APPEND);
         return $result;
     }
 
@@ -36,7 +35,6 @@ class BranchController
 
     public function update($query, $data) {
 
-        //file_put_contents('log.log', json_encode($data), FILE_APPEND);
         $validation = $this->validateBranches($data);
 
         if (is_string($validation)) {
@@ -45,7 +43,6 @@ class BranchController
         }
 
         $upsertResult = $this->model->upsert($data);
-        //file_put_contents('log.log', $upsertResult . "\n", FILE_APPEND);
 
         if (is_string($upsertResult)) {
             http_response_code(500);
@@ -53,7 +50,7 @@ class BranchController
         }
 
         http_response_code(200);
-        //file_put_contents('log.log', "success \n", FILE_APPEND);
+
         return ['data' => []];
     }
 

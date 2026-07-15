@@ -32,7 +32,6 @@ class EmployeePositionController
 
     public function update($query, $data) {
 
-        //file_put_contents('log.log', json_encode($data), FILE_APPEND);
         $validation = $this->validatePositions($data);
 
         if (is_string($validation)) {
@@ -41,7 +40,6 @@ class EmployeePositionController
         }
 
         $upsertResult = $this->model->upsert($data);
-        //file_put_contents('log.log', $upsertResult . "\n", FILE_APPEND);
 
         if (is_string($upsertResult)) {
             http_response_code(500);
@@ -49,7 +47,7 @@ class EmployeePositionController
         }
 
         http_response_code(200);
-        //file_put_contents('log.log', "success \n", FILE_APPEND);
+
         return ['data' => []];
     }
 

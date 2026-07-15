@@ -26,7 +26,7 @@ class EmployeePosition
         try {
             $serverPositions = $this->getEmployeePositions();
             $serverPositionsIds = array_column($serverPositions, 'id');
-            //file_put_contents('log.log', json_encode($serverPositionsIds) . "\n", FILE_APPEND);
+
             foreach ($data as $position) {
                 if (in_array($position['id'], $serverPositionsIds)) {
                     $query = 'UPDATE employee_positions SET name = ? WHERE id = ?';

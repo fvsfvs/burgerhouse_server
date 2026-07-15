@@ -25,7 +25,7 @@ class Employee
         try {
             $serverEmployees = $this->getEmployees();
             $serverEmployeesIds = array_column($serverEmployees, 'id');
-            file_put_contents('log.log', json_encode($data) . "\n", FILE_APPEND);
+
             foreach ($data as $employee) {
                 if (in_array($employee['id'], $serverEmployeesIds)) {
                     $query = 'UPDATE employees SET name = ?, branch_id = ?, position_id = ?, is_active = ?, password = ?
@@ -55,7 +55,6 @@ class Employee
                 Db::query($query, $bindings);
             }
         } catch (\Throwable $e) {
-            file_put_contents('log.log', $e->getMessage() . "\n", FILE_APPEND);
             return 'Обновление сотрудников завершилось с ошибкой';
         }
 

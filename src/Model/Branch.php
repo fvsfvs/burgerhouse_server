@@ -53,7 +53,7 @@ class Branch
         try {
             $serverBranches = $this->getBranches();
             $serverBranchesIds = array_column($serverBranches, 'id');
-            //file_put_contents('log.log', json_encode($serverBranchesIds) . "\n", FILE_APPEND);
+
             foreach ($data as $branch) {
                 if (in_array($branch['id'], $serverBranchesIds)) {
                     $query = 'UPDATE branches SET name = ?, sbis_id = ? WHERE id = ?';

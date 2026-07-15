@@ -25,7 +25,7 @@ class EmployeeController
         $validateResult = $this->validate($data);
 
         if (is_string($validateResult)) {
-            file_put_contents('log.log', $validateResult . "\n", FILE_APPEND);
+
             http_response_code(400);
             $result['error'] = $validateResult;
 
@@ -70,10 +70,8 @@ class EmployeeController
         $branchModel = new Branch();
         $positionModel = new EmployeePosition();
 
-        //file_put_contents('log.log', "branch_id: " . $data['branch_id'] . "\n", FILE_APPEND);
         foreach ($data as $employee) {
             $branch = $branchModel->getBranch($employee['branch_id']);
-            //file_put_contents('log.log', "branch: " . json_encode($branch) . "\n", FILE_APPEND);
 
             if (!$branch) {
                 return "Филиал не существует";
