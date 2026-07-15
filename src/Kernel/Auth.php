@@ -5,13 +5,17 @@ namespace App\Kernel;
 
 class Auth
 {
-    public static $currentApp = null;
+    private static $currentApp = null;
 
     public static function auth()
     {
+        $ip = getenv('REMOTE_ADDR');
+
+        if(self::isBanned($ip)) {
+            return null;
+        }
+
         $headers = getallheaders();
-        /*file_put_contents('log.log',(json_encode($headers)));
-        exit;*/
 
         $token = $headers['Authorization'] ?? '';
 
@@ -30,6 +34,10 @@ class Auth
         );
 
         self::$currentApp = $stmt->fetch();
+
+        if (!self::$currentApp) {
+            self::saveUnauthorized($ip);
+        }
 
         return self::$currentApp;
     }
@@ -52,5 +60,39 @@ class Auth
         }
 
         return self::$currentApp;
+    }
+
+    private static function saveUnauthorized($ip)
+    {
+        Db::query('INSERT INTO unauthorized (ip) VALUES(?)', [$ip]);
+    }
+
+    private static function setBan($ip)
+    {
+        $unauthorizedAttempts = Config::get('unauthorizedAttempts');
+        $unauthorizedAttemptsPeriod = Config::get('unauthorizedAttemptsPeriod');
+
+        $beginTime = time() - $unauthorizedAttemptsPeriod;
+
+        $unAuthCount = Db::query('SELECT COUNT(*) c FROM unauthorized WHERE ip = ? AND created_at > ?',
+            [$ip, $beginTime]
+        )->fetchColumn();
+
+        if($unAuthCount >= $unauthorizedAttempts) {
+            $expiredAt = time() + Config::get('banPeriod');
+            Db::query('INSERT INTO bans (ip, expired_at) VALUES (?, ?)', [$ip, $expiredAt]);
+        }
+    }
+
+    private static function isBanned($ip)
+    {
+        $banExpired = Db::query('SELECT expired_at FROM bans WHERE ip = ? ORDER BY expired_at DESC LIMIT 1',
+            [$ip])->fetchColumn();
+
+        if($banExpired || $banExpired < time()) {
+            return false;
+        }
+
+        return true;
     }
 }

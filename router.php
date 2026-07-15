@@ -8,6 +8,7 @@ use App\Kernel\Config;
 use App\Kernel\Db;
 use App\Kernel\Auth;
 use App\Enums\Roles;
+use App\Kernel\Log;
 
 class Router
 {
@@ -39,6 +40,12 @@ class Router
                 'roles' => [Roles::ADMIN->value, Roles::BRANCH->value]
             ],
 
+            'POST /employees/update' => [
+                'controller' => EmployeeController::class,
+                'action' => 'update',
+                'roles' => [Roles::ADMIN->value]
+            ],
+
             'GET /employeepositions' => [
                 'controller' => EmployeePositionController::class,
                 'action' => 'index',
@@ -46,7 +53,7 @@ class Router
             ],
 
             'POST /employeepositions/update' => [
-                'controller' => App\Controller\EmployeePositionController::class,
+                'controller' => EmployeePositionController::class,
                 'action' => 'update',
                 'roles' => [Roles::ADMIN->value]
             ],
@@ -77,6 +84,13 @@ class Router
 
             default => null,
         };
+
+        $result = $this->getResult($route);
+
+        if(!empty($result['error'])) {
+            Log::write("App: {$this->app['name']}, Controller: {$route['controller']}, Action: {$route['action']}, "
+                . "Error: {$result['error']}");
+        }
 
         return $this->getResult($route);
     }

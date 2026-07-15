@@ -19,7 +19,7 @@ class BranchController
         $result['data'] = $this->model->getBranches();
         http_response_code(200);
 
-        file_put_contents('log.log', json_encode($result), FILE_APPEND);
+        //file_put_contents('log.log', json_encode($result), FILE_APPEND);
         return $result;
     }
 

@@ -39,7 +39,7 @@ class EmployeePosition
                 Db::query($query, $bindings);
             }
         } catch (\Throwable $e) {
-            return $e->getMessage();
+            //return $e->getMessage();
             return 'Обновление должностей завершилось с ошибкой';
         }
 
