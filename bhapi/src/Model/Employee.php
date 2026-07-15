@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use App\Kernel\Db;
+use App\Kernel\Log;
 
 class Employee
 {
@@ -25,9 +26,10 @@ class Employee
         try {
             $serverEmployees = $this->getEmployees();
             $serverEmployeesIds = array_column($serverEmployees, 'id');
+            $serverEmployeesNames = array_column($serverEmployees, 'name');
 
             foreach ($data as $employee) {
-                if (in_array($employee['id'], $serverEmployeesIds)) {
+                if (in_array($employee['id'], $serverEmployeesIds) && !in_array($employee['name'], $serverEmployeesNames)) {
                     $query = 'UPDATE employees SET name = ?, branch_id = ?, position_id = ?, is_active = ?, password = ?
                         WHERE id = ?';
 
@@ -39,7 +41,24 @@ class Employee
                         $employee['password'],
                         $employee['id'],
                     ];
-                } else {
+
+                    Db::query($query, $bindings);
+
+                }else if (!in_array($employee['id'], $serverEmployeesIds) && in_array($employee['name'], $serverEmployeesNames)) {
+                    $query = 'UPDATE employees SET branch_id = ?, position_id = ?, is_active = ?, password = ?
+                        WHERE name = ?';
+
+                    $bindings = [
+                        $employee['branch_id'],
+                        $employee['position_id'],
+                        $employee['is_active'],
+                        $employee['password'],
+                        $employee['name'],
+                    ];
+
+                    Db::query($query, $bindings);
+
+                } else if (!in_array($employee['id'], $serverEmployeesIds) && !in_array($employee['name'], $serverEmployeesNames)){
                     $query = 'INSERT INTO employees (name, branch_id, position_id, is_active, password)
                         VALUES (?, ?, ?, ?, ?)';
 
@@ -50,11 +69,12 @@ class Employee
                         $employee['is_active'],
                         $employee['password']
                     ];
-                }
 
-                Db::query($query, $bindings);
+                    Db::query($query, $bindings);
+                }
             }
         } catch (\Throwable $e) {
+            Log::write($e->getMessage());
             return 'Обновление сотрудников завершилось с ошибкой';
         }
 

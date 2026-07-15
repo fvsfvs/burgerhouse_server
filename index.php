@@ -1,4 +1,11 @@
 <?php
+error_reporting(E_ALL);
 
-require_once ('autoload.php');
-require_once ('init.php');
+$baseDir = "bhapi";
+
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+ini_set('error_log', $baseDir . '/php.log');
+
+require_once ($baseDir . '/autoload.php');
+require_once ($baseDir . '/init.php');

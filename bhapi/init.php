@@ -4,9 +4,9 @@ use App\Kernel\Auth;
 use App\Kernel\Config;
 
 date_default_timezone_set('Europe/Samara');
-require_once ('router.php');
+require_once (__DIR__ . '/router.php');
 
-$baseConfig = include_once ('config.php');
+$baseConfig = include_once (__DIR__ . '/config.php');
 
 foreach ($baseConfig as $name => $value) {
     Config::set($name, $value);

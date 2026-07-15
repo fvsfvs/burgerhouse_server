@@ -2,6 +2,7 @@
 
 namespace App\Controller;
 
+use App\Kernel\Log;
 use App\Model\Branch;
 use App\Model\Employee;
 use App\Model\EmployeePosition;
@@ -84,6 +85,7 @@ class EmployeeController
 
             $name = explode(' ', $employee['name']);
 
+            Log::write($employee['name'] . ' ' . $name[0] . ' ' . $name[1]);
             if (count($name) < 2 || mb_strlen(trim($name[0]) < 3) || mb_strlen(trim($name[1])) < 3) {
                 return "Имя должно содержать минимум 2 слова разделенных пробелом, каждое не менее 3 букв";
             }

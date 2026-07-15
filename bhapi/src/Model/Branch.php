@@ -3,6 +3,7 @@
 namespace App\Model;
 
 use App\Kernel\Db;
+use App\Kernel\Log;
 
 class Branch
 {
@@ -53,6 +54,7 @@ class Branch
         try {
             $serverBranches = $this->getBranches();
             $serverBranchesIds = array_column($serverBranches, 'id');
+            $serverBranchesNames = array_column($serverBranches, 'name');
 
             foreach ($data as $branch) {
                 if (in_array($branch['id'], $serverBranchesIds)) {
@@ -66,7 +68,7 @@ class Branch
                 Db::query($query, $bindings);
             }
         } catch (\Throwable $e) {
-            return $e->getMessage();
+            Log::write($e->getMessage());
             return 'Обновление филиалов завершилось с ошибкой';
         }
 
